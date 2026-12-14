@@ -1,0 +1,3 @@
+__pycache__/
+*.pyc
+.resale_tax_data.json
