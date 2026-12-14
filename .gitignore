@@ -1,4 +1,9 @@
-__pycache__/
 *.pyc
-resale_tax_data.json
+.env
+.env.*
 .pytest_cache/
+.venv/
+__pycache__/
+dist/*.tmp
+node_modules/
+resale_tax_data.json
