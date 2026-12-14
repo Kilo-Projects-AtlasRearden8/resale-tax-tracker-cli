@@ -27,3 +27,7 @@ def test_compute_owed_fully_remitted():
 
 def test_compute_owed_over_remitted():
     assert compute_owed(100.00, 150.00) == -50.00
+
+
+def test_compute_owed_negative_zero():
+    assert compute_owed(0.00, 0.00) == 0.0

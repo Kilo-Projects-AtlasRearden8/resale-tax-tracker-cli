@@ -55,3 +55,28 @@ def test_add_filing_and_remittance():
 def test_default_path_is_local():
     assert DEFAULT_PATH.endswith("resale_tax_data.json")
     assert "~" not in DEFAULT_PATH
+
+
+def test_empty_file_loads_as_empty_store():
+    storage, path = _tmp_store()
+    try:
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("")
+        loaded = storage.load()
+        assert loaded.sales == []
+        assert loaded.filings == []
+        assert loaded.remittances == []
+    finally:
+        os.unlink(path)
+
+
+def test_missing_file_loads_as_empty_store():
+    storage, path = _tmp_store()
+    try:
+        os.unlink(path)
+        loaded = storage.load()
+        assert loaded.sales == []
+        assert loaded.filings == []
+        assert loaded.remittances == []
+    finally:
+        pass

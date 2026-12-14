@@ -118,11 +118,13 @@ def cmd_summary(args: argparse.Namespace, storage: Storage) -> int:
     collected = sum(s.tax_collected for s in sales)
     remitted = sum(r.amount for r in remittances)
     owed = compute_owed(collected, remitted)
+    owed_label = "Still owed (to remit):" if owed >= 0 else "Overpaid (credit):"
+    owed_abs = abs(owed)
     print(f"Summary for {state}")
     print(f"  Sales recorded:        {len(sales)}")
     print(f"  Tax collected:         ${collected:.2f}")
     print(f"  Remitted:              ${remitted:.2f}")
-    print(f"  Still owed (to remit): ${owed:.2f}")
+    print(f"  {owed_label} ${owed_abs:.2f}")
     print(f"  Upcoming filings:      {len(filings)}")
     for f in sorted(filings, key=lambda x: x.due_date):
         print(f"    #{f.id} due {f.due_date} period={f.period}")

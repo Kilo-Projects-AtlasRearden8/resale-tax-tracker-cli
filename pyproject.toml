@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resale-tax-tracker"
+version = "1.0.0"
+description = "Local-first CLI for eBay and Amazon resellers to track sales tax collected, filing dates, and remittances."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Asdale Dynamics, LLC" }]
+keywords = ["sales-tax", "reseller", "ebay", "amazon", "cli", "bookkeeping"]
+
+[project.scripts]
+resale-tax-tracker = "resale_tax_tracker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["resale_tax_tracker*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
